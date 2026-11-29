@@ -1,7 +1,11 @@
 import StartGame from './game/main';
 
-document.addEventListener('DOMContentLoaded', () => {
-
+const launchGame = () => {
     StartGame('game-container');
+};
 
-});
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', launchGame, { once: true });
+} else {
+    launchGame();
+}

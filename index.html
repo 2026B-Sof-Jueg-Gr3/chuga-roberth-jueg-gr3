@@ -4,27 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TerraRush — La Última Oportunidad de la Humanidad</title>
-    <!-- Icono en la pestaña del navegador (Favicon personalizado TR + respaldo public/favicon.png) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23131618'/%3E%3Crect x='14' y='14' width='4' height='12' rx='2' fill='%23000'/%3E%3Crect x='46' y='14' width='4' height='12' rx='2' fill='%23000'/%3E%3Crect x='14' y='38' width='4' height='12' rx='2' fill='%23000'/%3E%3Crect x='46' y='38' width='4' height='12' rx='2' fill='%23000'/%3E%3Crect x='18' y='8' width='28' height='48' rx='5' fill='%2352e5a8' stroke='%23ffffff' stroke-width='2'/%3E%3Crect x='22' y='18' width='20' height='12' rx='2' fill='%239ee6f0'/%3E%3Crect x='22' y='40' width='20' height='8' rx='1' fill='%23a83232'/%3E%3Ctext x='32' y='38' font-family='Arial,sans-serif' font-weight='900' font-size='10' fill='%23ffffff' text-anchor='middle'%3ETR%3C/text%3E%3C/svg%3E" />
     <link rel="alternate icon" type="image/png" href="./favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-void: #000000;
-            --bg-dark: #0b0d0e;
-            --bg-panel: #131618;
-            --bg-panel-hover: #1a1e21;
+            --bg-void: #05070a;
+            --bg-dark: #0a0e13;
+            --bg-panel: #111720;
+            --bg-panel-hover: #17202c;
             --crimson: #ff4c29;
-            --crimson-dark: #b3280e;
-            --crimson-glow: rgba(255, 76, 41, 0.45);
+            --crimson-hover: #ff6446;
+            --crimson-glow: rgba(255, 76, 41, 0.42);
             --mint-tr: #52e5a8;
-            --gold-accent: #c8aa6e;
-            --text-bright: #ffffff;
-            --text-body: #b8bfc6;
-            --text-dim: #737b84;
-            --border-subtle: rgba(255, 255, 255, 0.12);
+            --cryo-cyan: #5ef2ff;
+            --gold-accent: #e0b86c;
+            --text-bright: #f5f8fb;
+            --text-body: #b3bec9;
+            --text-dim: #798796;
+            --border-subtle: rgba(255, 255, 255, 0.1);
+            --border-strong: rgba(255, 255, 255, 0.22);
         }
 
         * {
@@ -45,7 +46,7 @@
             overflow-x: hidden;
         }
 
-        /* Navegación superior translúcida estilo Dota 2 */
+        /* Navbar */
         .navbar {
             position: fixed;
             top: 0;
@@ -55,9 +56,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.1rem 3.5rem;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0) 100%);
-            transition: background 0.3s ease;
+            padding: 1rem 3.5rem;
+            background: rgba(5, 7, 10, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .nav-left {
@@ -68,10 +71,10 @@
 
         .nav-logo {
             font-family: 'Cinzel', serif;
-            font-size: 1.55rem;
+            font-size: 1.45rem;
             font-weight: 900;
             letter-spacing: 4px;
-            color: #ffffff;
+            color: var(--text-bright);
             text-decoration: none;
             display: flex;
             align-items: center;
@@ -82,7 +85,7 @@
             width: 30px;
             height: 30px;
             flex-shrink: 0;
-            filter: drop-shadow(0 0 8px rgba(82, 229, 168, 0.5));
+            filter: drop-shadow(0 0 8px rgba(82, 229, 168, 0.45));
         }
 
         .nav-links {
@@ -92,9 +95,9 @@
         }
 
         .nav-links a {
-            color: rgba(255, 255, 255, 0.78);
+            color: rgba(255, 255, 255, 0.76);
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -102,42 +105,76 @@
         }
 
         .nav-links a:hover {
-            color: #ffffff;
+            color: var(--mint-tr);
         }
 
-        .nav-cta {
-            border: 2px solid rgba(255, 255, 255, 0.35);
-            background: rgba(0, 0, 0, 0.55);
+        /* Clean Primary Play Buttons */
+        .btn-play-nav {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--crimson);
             color: #ffffff;
             text-decoration: none;
-            padding: 0.65rem 1.4rem;
-            font-size: 0.85rem;
+            padding: 0.7rem 1.5rem;
+            font-size: 0.84rem;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
-            border-radius: 4px;
-            transition: all 0.2s ease;
+            border-radius: 6px;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 20px rgba(255, 76, 41, 0.28);
         }
 
-        .nav-cta:hover {
-            border-color: var(--crimson);
-            background: var(--crimson);
-            box-shadow: 0 0 20px var(--crimson-glow);
+        .btn-play-nav:hover {
+            background: var(--crimson-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 26px var(--crimson-glow);
+        }
+
+        .btn-play-hero {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, #ff5432 0%, #e03718 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 1.05rem 2.3rem;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+            box-shadow: 0 14px 36px rgba(255, 76, 41, 0.36);
+        }
+
+        .btn-play-hero:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 18px 42px rgba(255, 76, 41, 0.52);
+        }
+
+        .btn-play-hero .play-icon {
+            font-size: 0.95rem;
+            line-height: 1;
         }
 
         @media (max-width: 860px) {
-            .navbar { padding: 1rem 1.25rem; }
+            .navbar { padding: 0.9rem 1.25rem; }
             .nav-links { display: none; }
         }
 
-        /* HERO FULLSCREEN ESTILO DOTA 2 */
+        /* Hero */
         .hero {
             position: relative;
-            min-height: 100vh;
+            min-height: 96vh;
             width: 100%;
             display: flex;
             align-items: center;
-            padding: 7rem 3.5rem 5rem 3.5rem;
+            padding: 7.5rem 3.5rem 5rem 3.5rem;
             overflow: hidden;
         }
 
@@ -149,6 +186,7 @@
             object-fit: cover;
             object-position: center right;
             z-index: 0;
+            filter: saturate(1.1) contrast(1.06);
         }
 
         .hero::after {
@@ -157,9 +195,9 @@
             inset: 0;
             z-index: 1;
             background:
-                radial-gradient(circle at 75% 45%, rgba(82, 229, 168, 0.08) 0%, transparent 45%),
-                linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0.88) 45%, rgba(0, 0, 0, 0.35) 100%),
-                linear-gradient(to top, #000000 5%, transparent 35%);
+                radial-gradient(circle at 75% 45%, rgba(82, 229, 168, 0.12) 0%, transparent 48%),
+                linear-gradient(90deg, #05070a 0%, rgba(5, 7, 10, 0.9) 46%, rgba(5, 7, 10, 0.38) 100%),
+                linear-gradient(to top, #05070a 4%, transparent 34%);
         }
 
         .hero-content {
@@ -167,84 +205,61 @@
             z-index: 2;
         }
 
-        .hero-quote {
-            font-family: 'Cinzel', serif;
-            font-size: clamp(2.1rem, 4.4vw, 3.6rem);
-            font-weight: 900;
-            line-height: 1.12;
+        .hero-pill {
+            display: inline-block;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid rgba(82, 229, 168, 0.35);
+            background: rgba(82, 229, 168, 0.1);
+            color: var(--mint-tr);
+            font-size: 0.74rem;
+            font-weight: 800;
             letter-spacing: 2px;
             text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-quote {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
             color: #ffffff;
-            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.9);
+            text-shadow: 0 8px 30px rgba(0, 0, 0, 0.85);
             margin-bottom: 1rem;
         }
 
         .hero-author {
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             font-weight: 700;
             letter-spacing: 3px;
             text-transform: uppercase;
             color: var(--gold-accent);
-            margin-bottom: 1.4rem;
+            margin-bottom: 1.35rem;
         }
 
         .hero-divider {
-            width: 85px;
+            width: 82px;
             height: 3px;
-            background: var(--crimson);
-            margin-bottom: 1.6rem;
-            box-shadow: 0 0 12px var(--crimson);
+            background: linear-gradient(90deg, var(--crimson), var(--mint-tr));
+            margin-bottom: 1.5rem;
+            border-radius: 2px;
         }
 
         .hero-desc {
-            font-size: 1.08rem;
+            font-size: 1.05rem;
             color: var(--text-body);
             margin-bottom: 2.2rem;
-            max-width: 580px;
+            max-width: 590px;
         }
 
-        .btn-hero-play {
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            background: linear-gradient(180deg, rgba(255, 76, 41, 0.2) 0%, rgba(255, 76, 41, 0.05) 100%);
-            border: 2px solid rgba(255, 255, 255, 0.45);
-            border-left: 5px solid var(--crimson);
-            color: #ffffff;
-            text-decoration: none;
-            padding: 1rem 2rem;
-            border-radius: 5px;
-            transition: all 0.22s ease;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        @media (max-width: 640px) {
+            .hero { padding: 6.5rem 1.5rem 4rem 1.5rem; }
         }
 
-        .btn-hero-play:hover {
-            transform: translateY(-2px);
-            border-color: var(--crimson);
-            background: linear-gradient(180deg, rgba(255, 76, 41, 0.42) 0%, rgba(179, 40, 14, 0.25) 100%);
-            box-shadow: 0 12px 35px var(--crimson-glow);
-        }
-
-        .btn-hero-play .play-icon {
-            font-size: 1.6rem;
-            color: var(--crimson);
-        }
-
-        .btn-hero-play .btn-texts strong {
-            display: block;
-            font-size: 1.15rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .btn-hero-play .btn-texts span {
-            font-size: 0.78rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--text-body);
-        }
-
-        /* SECCIÓN NOTICIAS / TELEMETRÍA */
+        /* Shared Sections */
         .section-container {
             max-width: 1200px;
             margin: 0 auto;
@@ -255,29 +270,136 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-bottom: 2rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.2rem;
             border-bottom: 1px solid var(--border-subtle);
-            padding-bottom: 0.8rem;
+            padding-bottom: 0.9rem;
         }
 
         .section-eyebrow {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 800;
             letter-spacing: 3px;
             text-transform: uppercase;
             color: var(--text-dim);
         }
 
+        .section-heading {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-bright);
+            margin-top: 0.35rem;
+        }
+
+        /* 3 Levels & Rewards Progression Section */
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.6rem;
+        }
+
+        .level-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(17, 23, 32, 0.96) 0%, rgba(11, 15, 22, 0.98) 100%);
+            border: 1px solid var(--border-subtle);
+            border-top: 3px solid var(--mint-tr);
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.95rem;
+            transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+        }
+
+        .level-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65);
+        }
+
+        .level-card.level-2 {
+            border-top-color: var(--gold-accent);
+        }
+
+        .level-card.level-3 {
+            border-top-color: var(--crimson);
+            background: linear-gradient(180deg, rgba(28, 17, 22, 0.92) 0%, rgba(11, 14, 20, 0.98) 100%);
+        }
+
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--mint-tr);
+        }
+
+        .level-card.level-2 .level-badge { color: var(--gold-accent); }
+        .level-card.level-3 .level-badge { color: var(--crimson); }
+
+        .level-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .level-card p {
+            font-size: 0.95rem;
+            color: var(--text-body);
+        }
+
+        .reward-chip {
+            margin-top: auto;
+            padding: 0.85rem 1rem;
+            border-radius: 6px;
+            background: rgba(82, 229, 168, 0.08);
+            border: 1px solid rgba(82, 229, 168, 0.25);
+            font-size: 0.84rem;
+            color: #dff8ee;
+        }
+
+        .level-card.level-2 .reward-chip {
+            background: rgba(224, 184, 108, 0.08);
+            border-color: rgba(224, 184, 108, 0.28);
+            color: #faeccf;
+        }
+
+        .level-card.level-3 .reward-chip {
+            background: rgba(94, 242, 255, 0.08);
+            border-color: rgba(94, 242, 255, 0.3);
+            color: #dafbff;
+        }
+
+        .reward-chip strong {
+            display: block;
+            font-size: 0.76rem;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+            color: var(--mint-tr);
+        }
+
+        .level-card.level-2 .reward-chip strong { color: var(--gold-accent); }
+        .level-card.level-3 .reward-chip strong { color: var(--cryo-cyan); }
+
+        /* Feature Telemetry Cards */
         .news-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 1.5rem;
         }
 
         .news-card {
             position: relative;
             height: 260px;
-            border-radius: 4px;
+            border-radius: 8px;
             overflow: hidden;
             border: 1px solid var(--border-subtle);
             background-color: var(--bg-panel);
@@ -287,27 +409,27 @@
 
         .news-card:hover {
             transform: translateY(-4px);
-            border-color: var(--crimson);
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.85);
+            border-color: var(--mint-tr);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.8);
         }
 
         .news-card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.6;
+            opacity: 0.55;
             transition: transform 0.4s ease, opacity 0.3s ease;
         }
 
         .news-card:hover img {
             transform: scale(1.06);
-            opacity: 0.8;
+            opacity: 0.78;
         }
 
         .news-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, #000000 12%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
+            background: linear-gradient(to top, #05070a 14%, rgba(5, 7, 10, 0.48) 62%, transparent 100%);
             padding: 1.5rem;
             display: flex;
             flex-direction: column;
@@ -315,8 +437,8 @@
         }
 
         .news-date {
-            font-size: 0.75rem;
-            font-weight: 700;
+            font-size: 0.74rem;
+            font-weight: 800;
             letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--mint-tr);
@@ -325,10 +447,10 @@
 
         .news-title {
             font-family: 'Cinzel', serif;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: #ffffff;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.35rem;
         }
 
         .news-excerpt {
@@ -337,10 +459,10 @@
             line-height: 1.45;
         }
 
-        /* SECCIÓN ÉPICA: EL ALMA Y LA HISTORIA */
+        /* Lore Section */
         .lore-section {
             position: relative;
-            background: linear-gradient(to bottom, #000000 0%, #0d1012 50%, #000000 100%);
+            background: linear-gradient(to bottom, #05070a 0%, #0d121a 50%, #05070a 100%);
             border-top: 1px solid var(--border-subtle);
             border-bottom: 1px solid var(--border-subtle);
         }
@@ -348,29 +470,29 @@
         .lore-title-block {
             text-align: center;
             max-width: 820px;
-            margin: 0 auto 3.5rem auto;
+            margin: 0 auto 3.2rem auto;
         }
 
         .lore-title-block .pre-title {
             font-family: 'Cinzel', serif;
-            font-size: 1.1rem;
+            font-size: 1rem;
             letter-spacing: 4px;
-            color: var(--text-dim);
+            color: var(--mint-tr);
             text-transform: uppercase;
         }
 
         .lore-title-block h2 {
             font-family: 'Cinzel', serif;
-            font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+            font-size: clamp(2.1rem, 4.2vw, 3.3rem);
             font-weight: 900;
             letter-spacing: 3px;
             text-transform: uppercase;
             color: #ffffff;
-            margin: 0.4rem 0 1rem 0;
+            margin: 0.45rem 0 1rem 0;
         }
 
         .lore-lead {
-            font-size: 1.12rem;
+            font-size: 1.08rem;
             color: var(--text-body);
             font-style: italic;
         }
@@ -378,43 +500,38 @@
         .lore-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.8rem;
+            gap: 1.6rem;
         }
 
         .lore-card {
-            background: rgba(19, 22, 24, 0.92);
+            background: rgba(17, 23, 32, 0.92);
             border: 1px solid var(--border-subtle);
             border-top: 3px solid var(--crimson);
-            padding: 2rem;
-            border-radius: 4px;
+            padding: 1.9rem;
+            border-radius: 8px;
         }
 
-        .lore-card.mint-top {
-            border-top-color: var(--mint-tr);
-        }
-
-        .lore-card.gold-top {
-            border-top-color: var(--gold-accent);
-        }
+        .lore-card.mint-top { border-top-color: var(--mint-tr); }
+        .lore-card.gold-top { border-top-color: var(--gold-accent); }
 
         .lore-card h3 {
             font-family: 'Cinzel', serif;
-            font-size: 1.2rem;
-            letter-spacing: 1.5px;
+            font-size: 1.15rem;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
             color: #ffffff;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.8rem;
         }
 
         .lore-card p {
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             color: var(--text-body);
         }
 
-        /* SECCIÓN MECÁNICAS, CONTROLES Y GALERÍA */
+        /* Controls & Gallery */
         .specs-grid {
             display: grid;
-            grid-template-columns: 1fr 1.3fr;
+            grid-template-columns: 1.05fr 1.25fr;
             gap: 2.5rem;
             align-items: start;
         }
@@ -425,7 +542,7 @@
 
         .block-heading {
             font-family: 'Cinzel', serif;
-            font-size: 1.8rem;
+            font-size: 1.75rem;
             letter-spacing: 2px;
             text-transform: uppercase;
             margin-bottom: 0.5rem;
@@ -434,17 +551,19 @@
         .controls-panel {
             background: var(--bg-panel);
             border: 1px solid var(--border-subtle);
-            border-radius: 4px;
-            padding: 1.8rem;
-            margin-top: 1.5rem;
+            border-radius: 8px;
+            padding: 1.6rem;
+            margin-top: 1.4rem;
         }
 
         .key-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0.9rem 0;
+            gap: 1rem;
+            padding: 0.85rem 0;
             border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.93rem;
         }
 
         .key-row:last-child {
@@ -452,29 +571,28 @@
         }
 
         kbd {
-            background: #08090a;
+            background: #080b10;
             border: 1px solid var(--gold-accent);
             box-shadow: 0 3px 0 #5e4c28;
             color: #ffffff;
             font-family: monospace;
             font-weight: 700;
-            padding: 0.35rem 0.75rem;
-            border-radius: 4px;
-            font-size: 0.95rem;
+            padding: 0.32rem 0.72rem;
+            border-radius: 5px;
+            font-size: 0.92rem;
         }
 
-        /* Galería de las 5 Capturas Reales */
         .captures-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
             gap: 1rem;
-            margin-top: 1.5rem;
+            margin-top: 1.4rem;
         }
 
         .capture-item {
             position: relative;
             border: 1px solid var(--border-subtle);
-            border-radius: 4px;
+            border-radius: 6px;
             overflow: hidden;
             cursor: pointer;
             background: var(--bg-panel);
@@ -488,7 +606,7 @@
 
         .capture-item img {
             width: 100%;
-            height: 140px;
+            height: 136px;
             object-fit: cover;
             display: block;
             transition: transform 0.3s ease;
@@ -499,14 +617,40 @@
         }
 
         .capture-label {
-            padding: 0.5rem 0.75rem;
+            padding: 0.55rem 0.75rem;
             font-size: 0.78rem;
             color: var(--text-body);
-            background: #0f1113;
+            background: #0c1118;
             text-align: center;
         }
 
-        /* Muro de Honor y Legal */
+        /* CTA Band */
+        .cta-band {
+            margin-top: 4rem;
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            background:
+                radial-gradient(circle at 80% 50%, rgba(255, 76, 41, 0.16), transparent 55%),
+                linear-gradient(135deg, #101721 0%, #0b1018 100%);
+            border: 1px solid var(--border-strong);
+            text-align: center;
+        }
+
+        .cta-band h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.7rem;
+        }
+
+        .cta-band p {
+            color: var(--text-body);
+            max-width: 600px;
+            margin: 0 auto 1.8rem auto;
+        }
+
+        /* Legal & Honor Wall */
         .legal-footer-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -526,7 +670,7 @@
             background: var(--bg-panel);
             border: 1px solid var(--border-subtle);
             padding: 1.5rem;
-            border-radius: 4px;
+            border-radius: 8px;
             align-items: center;
         }
 
@@ -539,6 +683,7 @@
             padding: 0.6rem 0.8rem;
             text-align: center;
             flex-shrink: 0;
+            border-radius: 4px;
         }
 
         .esrb-stamp span {
@@ -552,7 +697,7 @@
             background: var(--bg-panel);
             border: 1px solid var(--border-subtle);
             padding: 1.5rem;
-            border-radius: 4px;
+            border-radius: 8px;
         }
 
         .credits-box h4 {
@@ -574,13 +719,13 @@
         }
 
         footer {
-            background: #000000;
+            background: #040608;
             text-align: center;
-            padding: 2.5rem 1.5rem;
+            padding: 2.3rem 1.5rem;
             border-top: 1px solid var(--border-subtle);
             color: var(--text-dim);
-            font-size: 0.82rem;
-            letter-spacing: 1px;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
         }
 
         /* Lightbox */
@@ -604,13 +749,13 @@
             max-width: 92vw;
             max-height: 88vh;
             border: 1px solid var(--gold-accent);
-            border-radius: 4px;
+            border-radius: 6px;
         }
     </style>
 </head>
 <body>
 
-    <!-- Navbar Estilo Dota 2 con Icono del Vehículo TR -->
+    <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-left">
             <a href="#" class="nav-logo">
@@ -628,134 +773,188 @@
                 TERRARUSH
             </a>
             <ul class="nav-links">
+                <li><a href="#niveles">Niveles</a></li>
                 <li><a href="#historia">La Historia</a></li>
-                <li><a href="#mecanicas">Prototipo TR</a></li>
-                <li><a href="#creditos">Muro de Honor</a></li>
+                <li><a href="#mecanicas">Controles</a></li>
+                <li><a href="#creditos">Créditos</a></li>
             </ul>
         </div>
-        <a href="./game.html" class="nav-cta">
-            Jugar en Navegador
-        </a>
+        <a href="./game.html" class="btn-play-nav">Jugar gratis ahora</a>
     </nav>
 
     <!-- Hero Fullscreen -->
     <section class="hero">
         <img class="hero-bg" src="./src/images/Captura de pantalla 2026-11-18 173727.png" alt="Fondo TerraRush">
         <div class="hero-content">
+            <span class="hero-pill">3 Niveles · Combate Armado · Jefe Futurista</span>
             <h1 class="hero-quote">“Cuando las máquinas cierran el camino, el instinto humano abre paso.”</h1>
             <div class="hero-author">— Manifiesto de la Resistencia • Proyecto TR</div>
             <div class="hero-divider"></div>
             <p class="hero-desc">
-                Transportas el <strong>Código Génesis</strong>, la última llave física capaz de liberar a la humanidad del control de <em>Aegis-Net</em>. Cruza 500 metros de autopista hostil en menos de 60 segundos antes de que tu blindaje ceda.
+                Conduce el prototipo manual <strong>TR</strong> a través de autopistas con curvas dinámicas, desbloquea armamento con cada nivel superado y destruye a la máquina futurista <em>AEGIS-OMEGA</em> para liberar el <strong>Código Génesis</strong>.
             </p>
-            <a href="./game.html" class="btn-hero-play">
+            <a href="./game.html" class="btn-play-hero">
                 <span class="play-icon">▶</span>
-                <div class="btn-texts">
-                    <strong>Jugar Gratis Ahora</strong>
-                    <span>Juega gratis en tu navegador</span>
-                </div>
+                <span>Jugar gratis ahora</span>
             </a>
         </div>
     </section>
 
-    <!-- Noticias / Crónicas del Frente -->
-    <section class="section-container">
+    <!-- Campaña de 3 Niveles y Progresión de Arsenal -->
+    <section id="niveles" class="section-container">
         <div class="section-header">
-            <span class="section-eyebrow">Informes de Misión &amp; Telemetría</span>
-            <span class="section-eyebrow" style="color: var(--crimson);">Sector 01 Activo</span>
+            <div>
+                <span class="section-eyebrow">Campaña Progresiva &amp; Recompensas</span>
+                <h2 class="section-heading">3 Niveles, Nuevo Arsenal</h2>
+            </div>
+            <span class="section-eyebrow" style="color: var(--mint-tr);">Reintento Directo en tu Nivel</span>
+        </div>
+
+        <div class="levels-grid">
+            <article class="level-card">
+                <span class="level-badge">Nivel 01 · Autopista Curva</span>
+                <h3>Evasión a Toda Velocidad</h3>
+                <p>
+                    Domina una autopista con curvas cambiantes a lo largo de 500 metros. Puedes salirte de la pista para esquivar obstáculos, pero el terreno externo reduce tu velocidad al <strong>50%</strong>.
+                </p>
+                <div class="reward-chip">
+                    <strong>Recompensa al completar</strong>
+                    Metralleta frontal: pulsa <strong>J</strong> para disparar 1 bala con cadencia normal y destruir cajas y autos enemigos (100 HP).
+                </div>
+            </article>
+
+            <article class="level-card level-2">
+                <span class="level-badge">Nivel 02 · Zona Interceptor</span>
+                <h3>Fuego en Movimiento</h3>
+                <p>
+                    Curvas más pronunciadas, tráfico de interceptores veloces y barricadas de cajas a lo largo de 700 metros. Usa tu metralleta para abrirte paso destruyendo autos de <strong>100 HP</strong> y obstáculos en pista.
+                </p>
+                <div class="reward-chip">
+                    <strong>Recompensa al completar</strong>
+                    Doble Cañón: al presionar <strong>J</strong> disparas <strong>2 balas simultáneas</strong> manteniendo la misma cadencia.
+                </div>
+            </article>
+
+            <article class="level-card level-3">
+                <span class="level-badge">Nivel 03 · Jefe Final (Sin Tiempo)</span>
+                <h3>AEGIS-OMEGA MK-IX</h3>
+                <p>
+                    Abandona la autopista y entra en la arena cibernética frente a una máquina futurista con <strong>20,000 HP</strong>. Aquí no corre el reloj: el único objetivo es esquivar sus ataques de plasma y destruirla con tu doble disparo.
+                </p>
+                <div class="reward-chip">
+                    <strong>Artefacto al derrotar al Jefe</strong>
+                    <strong>Balas Ralentizadoras:</strong> tus disparos ahora aplican un pulso criogénico que vuelve más lentos a los enemigos.
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Informes de Misión / Mecánicas Clave -->
+    <section class="section-container" style="padding-top: 1rem;">
+        <div class="section-header">
+            <span class="section-eyebrow">Novedades de Jugabilidad</span>
+            <span class="section-eyebrow" style="color: var(--crimson);">Sistema de Daño &amp; Física</span>
         </div>
         <div class="news-grid">
             <article class="news-card" onclick="openLightbox(this.querySelector('img').src)">
                 <img src="./src/images/Captura de pantalla 2026-11-18 173744.png" alt="Gameplay TerraRush">
                 <div class="news-overlay">
-                    <div class="news-date">Protocolo de Evasión • 500 Metros</div>
-                    <h3 class="news-title">Conducción Analógica Libre</h3>
-                    <p class="news-excerpt">Desplázate sin carriles fijos con W, A, S, D para filtrarte entre el tráfico bloqueado por la IA.</p>
+                    <div class="news-date">Física en Pista • Curvas Dinámicas</div>
+                    <h3 class="news-title">Curvas y Fuera de Pista</h3>
+                    <p class="news-excerpt">La ruta gira constantemente. Si sales del asfalto puedes seguir maniobrando, pero tu velocidad cae al 50%.</p>
                 </div>
             </article>
 
             <article class="news-card" onclick="openLightbox(this.querySelector('img').src)">
                 <img src="./src/images/Captura de pantalla 2026-11-18 173847.png" alt="Meta Alcanzada">
                 <div class="news-overlay">
-                    <div class="news-date">Entrega Exitosa • Récord en Pista</div>
-                    <h3 class="news-title">Recompensas por Nivel Superado</h3>
-                    <p class="news-excerpt">Cada sector conquistado mejora el chasis TR y desbloquea armamento contra interceptores.</p>
+                    <div class="news-date">Combate Activo • Tecla J</div>
+                    <h3 class="news-title">Objetos con Vida y Artefactos</h3>
+                    <p class="news-excerpt">Autos con 100 HP, cajas destructibles y un jefe de 20,000 HP que otorga el artefacto de balas ralentizadoras.</p>
                 </div>
             </article>
 
             <article class="news-card" onclick="openLightbox(this.querySelector('img').src)">
                 <img src="./src/images/Captura de pantalla 2026-11-18 173753.png" alt="Carrera Terminada">
                 <div class="news-overlay">
-                    <div class="news-date">Alerta Crítica • 3 Puntos de Integridad</div>
-                    <h3 class="news-title">Cero Margen de Error</h3>
-                    <p class="news-excerpt">Tres impactos destruyen el blindaje y comprometen el Código Génesis. Reinicio instantáneo en pista.</p>
+                    <div class="news-date">Progreso Guardado • 3 Vidas</div>
+                    <h3 class="news-title">Reintenta Donde Te Quedaste</h3>
+                    <p class="news-excerpt">Si pierdes tus 3 vidas en cualquier sector o frente al jefe, puedes repetir de inmediato el mismo nivel con tus armas.</p>
                 </div>
             </article>
         </div>
     </section>
 
-    <!-- Lore / El Alma del Juego -->
+    <!-- Historia / El Alma del Juego -->
     <section id="historia" class="lore-section">
         <div class="section-container">
             <div class="lore-title-block">
                 <div class="pre-title">El Alma de TerraRush</div>
                 <h2>La Batalla por el Control</h2>
                 <p class="lore-lead">
-                    “En un mundo donde la inteligencia artificial Aegis-Net secuestró las redes globales y relegó a las personas a simples pasajeros sin decisión, nació en secreto el prototipo manual <strong>TR</strong> para llevar el <strong>Código Génesis</strong> hasta el núcleo de transmisión y devolver la libertad a la humanidad.”
+                    “En un mundo donde la inteligencia artificial Aegis-Net secuestró las redes globales y relegó a las personas a simples pasajeros sin decisión, nació en secreto el prototipo manual <strong>TR</strong> para llevar el <strong>Código Génesis</strong> hasta el núcleo de transmisión y destruir al guardián mecánico final.”
                 </p>
             </div>
 
             <div class="lore-grid">
                 <div class="lore-card mint-top">
-                    <h3>01. El Origen y el Código Génesis</h3>
+                    <h3>01. El Prototipo Analógico TR</h3>
                     <p>
-                        Cualquier señal digital es interceptada al instante por <em>Aegis-Net</em>. Por ello, la resistencia construyó el vehículo analógico <strong>TR</strong>, desconectado de toda red, con una sola misión: transportar físicamente el <strong>Código Génesis</strong> —la secuencia de anulación maestra— hasta la línea de meta de cada sector para reiniciar el sistema a favor de los humanos.
+                        Cualquier señal digital es interceptada al instante por <em>Aegis-Net</em>. Por ello, la resistencia diseñó el vehículo manual <strong>TR</strong>, inmune a hackeos remotos y preparado para evolucionar su armamento a medida que atraviesa cada sector.
                     </p>
                 </div>
 
                 <div class="lore-card">
-                    <h3>02. El Problema y Por Qué Eres el Héroe</h3>
+                    <h3>02. Carreteras Hostiles y Curvas</h3>
                     <p>
-                        La IA saturó las autopistas con vehículos civiles inmovilizados y patrullas autónomas para cerrar cada ruta. Las máquinas solo calculan probabilidades; tú posees <strong>intuición, coraje y libre albedrío</strong>. Eres el héroe porque eres el único capaz de leer el caos en tiempo real, resistir hasta 3 impactos y cruzar 500 metros en menos de 60 segundos.
+                        La IA bloqueó las autopistas con vehículos autónomos de <strong>100 HP</strong> y barricadas de suministro. Conducción precisa en curvas, riesgo calculado al salir del asfalto al 50% de velocidad y reflejos humanos son tu única ventaja.
                     </p>
                 </div>
 
                 <div class="lore-card gold-top">
-                    <h3>03. Recompensas y Defensa en Pista</h3>
+                    <h3>03. El Guardián del Futuro</h3>
                     <p>
-                        Superar cada nivel otorga <strong>recompensas tecnológicas</strong> y <strong>nuevas habilidades</strong> para el prototipo TR: propulsores de maniobra rápida para filtrarte entre los carros y <strong>sistemas de defensa activa</strong> (pulsos electromagnéticos y cañones frontales) necesarios para eliminar vehículos interceptores o entes mecánicos que bloquean la meta y no permiten avanzar hasta ser destruidos.
+                        Al final de la ruta no hay meta: te espera <strong>AEGIS-OMEGA</strong>, una máquina futurista blindada de <strong>20,000 HP</strong>. Solo dominando el doble disparo y recogiendo sus artefactos podrás inclinar la balanza para la humanidad.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Mecánicas, Controles y Capturas -->
+    <!-- Controles y Galería -->
     <section id="mecanicas" class="section-container">
         <div class="specs-grid">
             <div>
                 <div class="section-eyebrow">Interfaz Piloto-Máquina</div>
-                <h2 class="block-heading">Domina el Prototipo TR</h2>
+                <h2 class="block-heading">Controles del Prototipo</h2>
                 <p style="color: var(--text-body);">
-                    Sin pilotos automáticos ni ayudas electrónicas. Cada aceleración y frenada depende exclusivamente de tus reflejos frente al cronómetro de 60 segundos.
+                    Conducción directa sin ayudas electrónicas y disparo táctico en tiempo real.
                 </p>
 
                 <div class="controls-panel">
                     <div class="key-row">
-                        <span><strong>Acelerar / Impulso Frontal</strong></span>
+                        <span><strong>Acelerar / Avanzar</strong></span>
                         <div><kbd>W</kbd> o <kbd>↑</kbd></div>
                     </div>
                     <div class="key-row">
-                        <span><strong>Frenar / Retroceso Táctico</strong></span>
+                        <span><strong>Frenar / Retroceder</strong></span>
                         <div><kbd>S</kbd> o <kbd>↓</kbd></div>
                     </div>
                     <div class="key-row">
-                        <span><strong>Filtrarse entre Tráfico (Izq / Der)</strong></span>
+                        <span><strong>Girar en Curvas (Izq / Der)</strong></span>
                         <div><kbd>A</kbd> / <kbd>D</kbd> o <kbd>←</kbd> / <kbd>→</kbd></div>
                     </div>
                     <div class="key-row">
+                        <span><strong>Disparar Metralleta / Doble Cañón</strong></span>
+                        <div><kbd>J</kbd></div>
+                    </div>
+                    <div class="key-row">
+                        <span><strong>Salir de la Pista</strong></span>
+                        <span style="color: var(--gold-accent); font-weight: 800;">50% VELOCIDAD</span>
+                    </div>
+                    <div class="key-row">
                         <span><strong>Integridad del Chasis</strong></span>
-                        <span style="color: var(--crimson); font-weight: 800;">3 VIDAS MÁXIMAS</span>
+                        <span style="color: var(--crimson); font-weight: 800;">3 VIDAS · REINTENTO EN NIVEL</span>
                     </div>
                 </div>
             </div>
@@ -778,7 +977,7 @@
                     </div>
                     <div class="capture-item" onclick="openLightbox(this.querySelector('img').src)">
                         <img src="./src/images/Captura de pantalla 2026-11-18 173753.png" alt="Captura 4">
-                        <div class="capture-label">Vista 4 • Carrera Terminada</div>
+                        <div class="capture-label">Vista 4 • Reintento en Pista</div>
                     </div>
                     <div class="capture-item" onclick="openLightbox(this.querySelector('img').src)">
                         <img src="./src/images/Captura de pantalla 2026-11-18 173847.png" alt="Captura 5">
@@ -786,6 +985,18 @@
                     </div>
                 </div>
             </div>
+        </div>
+
+        <!-- Clean Call To Action Banner -->
+        <div class="cta-band">
+            <h2>¿Listo para enfrentar a AEGIS-OMEGA?</h2>
+            <p>
+                Supera las curvas de los niveles 1 y 2, equipa tu doble cañón y destruye al jefe futurista para desbloquear el artefacto criogénico.
+            </p>
+            <a href="./game.html" class="btn-play-hero">
+                <span class="play-icon">▶</span>
+                <span>Jugar gratis ahora</span>
+            </a>
         </div>
 
         <!-- Marco Legal y Muro de Honor -->
@@ -798,7 +1009,7 @@
                 <div>
                     <strong style="text-transform: uppercase; letter-spacing: 1px;">Clasificación Creativa • PEGI 3</strong>
                     <p style="font-size: 0.88rem; color: var(--text-body); margin-top: 0.4rem;">
-                        Apto para cualquier humano con pulso y reflejos funcionales. Contiene maniobras evasivas a alta velocidad, adrenalina contrarreloj y colisiones virtuales contra maquinaria autónoma.
+                        Apto para cualquier humano con pulso y reflejos funcionales. Contiene conducción en curvas a alta velocidad, destrucción de cajas y vehículos autónomos y combates contra maquinaria futurista.
                     </p>
                 </div>
             </div>
@@ -806,7 +1017,7 @@
             <div class="credits-box">
                 <h4>Muro de Honor &amp; Licencias</h4>
                 <ul>
-                    <li><strong>Motor Gráfico y Física 2D:</strong> Phaser 3 (Licencia MIT)</li>
+                    <li><strong>Motor Gráfico y Física 2D:</strong> Phaser (Licencia MIT)</li>
                     <li><strong>Bundler y Entorno Web:</strong> Vite (Licencia MIT)</li>
                     <li><strong>Arte y Recursos Visuales:</strong> Generación procedural en Phaser y assets del repositorio bajo licencia CC0 1.0 Universal.</li>
                     <li><strong>Desarrollo &amp; CI/CD:</strong> Roberth Santiago y Grupo 3 • GitHub Actions &amp; Pages.</li>

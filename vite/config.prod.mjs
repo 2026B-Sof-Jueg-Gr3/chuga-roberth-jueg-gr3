@@ -17,7 +17,7 @@ const phasermsg = () => {
 }   
 
 export default defineConfig({
-    base: '/chuga-roberth-jueg-gr3/',
+    base: './',
     logLevel: 'warn',
     build: {
         rollupOptions: {
