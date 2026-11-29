@@ -40,6 +40,28 @@ body {
     cursor: default;
 }
 
+.back-to-home {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 20;
+    padding: 10px 14px;
+    border: 1px solid rgb(255 255 255 / 24%);
+    border-radius: 4px;
+    color: #eef4fa;
+    background: rgb(7 10 16 / 82%);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.back-to-home:hover,
+.back-to-home:focus-visible {
+    border-color: #5ce1c3;
+    background: #172432;
+}
+
 @media (max-aspect-ratio: 4 / 3) {
     #game-container {
         width: 100vw;

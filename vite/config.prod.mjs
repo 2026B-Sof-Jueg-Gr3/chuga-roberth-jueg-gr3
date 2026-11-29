@@ -17,10 +17,11 @@ const phasermsg = () => {
 }   
 
 export default defineConfig({
-    base: 'chuga-roberth-jueg-gr3',
+    base: '/chuga-roberth-jueg-gr3/',
     logLevel: 'warn',
     build: {
         rollupOptions: {
+            input: ['index.html', 'game.html'],
             output: {
                 manualChunks: {
                     phaser: ['phaser']
